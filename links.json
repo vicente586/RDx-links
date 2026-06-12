@@ -1,0 +1,290 @@
+{
+  "updatedAt": "2026-06-12",
+  "products": [
+    {
+      "name": "Rutas",
+      "regions": [
+        {
+          "name": "Araucanía",
+          "links": [
+            {
+              "name": "Araucanía Infinita: Melipeuco - Conguillío",
+              "url": "https://app.rdx.social/collection/87"
+            },
+            {
+              "name": "Rutas Chile: Bosques, Volcanes y Termas Andinas",
+              "url": "https://app.rdx.social/collection/7"
+            }
+          ]
+        },
+        {
+          "name": "Magallanes",
+          "links": [
+            {
+              "name": "Rutas Chile: Dientes de Navarino",
+              "url": "https://app.rdx.social/collection/73"
+            },
+            {
+              "name": "Rutas Chile: Un Ferry a Puerto Williams",
+              "url": "https://app.rdx.social/collection/99"
+            },
+            {
+              "name": "Rutas Chile: Ruta del Fuego",
+              "url": "https://app.rdx.social/collection/24"
+            }
+          ]
+        },
+        {
+          "name": "Santiago",
+          "links": [
+            {
+              "name": "Rutas Chile: Ruta Patrimonil del Centro de Santiago",
+              "url": "https://app.rdx.social/collection/20"
+            },
+            {
+              "name": "RDM: Pesca en la Ciudad",
+              "url": "https://app.rdx.social/collection/93"
+            },
+            {
+              "name": "Ruta del Vino: Valle de Colchagua",
+              "url": "https://app.rdx.social/collection/88"
+            }
+          ]
+        },
+        {
+          "name": "Norte",
+          "links": [
+            {
+              "name": "Un escape de la ciudad",
+              "url": "https://app.rdx.social/collection/17"
+            },
+            {
+              "name": "Playas y portadas de Antofagasta",
+              "url": "https://app.rdx.social/collection/38"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Vitrinas",
+      "regions": [
+        {
+          "name": "Araucanía",
+          "links": [
+            {
+              "name": "Open Sky Hotel Sky",
+              "url": "https://app.rdx.social/station/254?content=1316"
+            },
+            {
+              "name": "Buscar: La casa del Árbol Kurarrewe",
+              "url": "https://app.rdx.social/project/27"
+            },
+            {
+              "name": "Buscar: Lunatica - Cervecería",
+              "url": "https://app.rdx.social/project/27"
+            },
+            {
+              "name": "RukaKütral",
+              "url": "https://app.rdx.social/station/1233?content=7548"
+            }
+          ]
+        },
+        {
+          "name": "Magallanes",
+          "links": []
+        },
+        {
+          "name": "Santiago",
+          "links": []
+        },
+        {
+          "name": "Norte",
+          "links": []
+        }
+      ]
+    },
+    {
+      "name": "Estaciones",
+      "regions": [
+        {
+          "name": "Araucanía",
+          "links": [
+            {
+              "name": "Curarrehue: Volcán Lanín",
+              "url": "https://app.rdx.social/station/262"
+            },
+            {
+              "name": "Camino al Quetrupilán",
+              "url": "https://app.rdx.social/station/254"
+            },
+            {
+              "name": "Araucanía Infinita: La magia del Parque conguillío",
+              "url": "https://app.rdx.social/station/20"
+            },
+            {
+              "name": "Melipeuco: Sendero y Cascada",
+              "url": "https://app.rdx.social/station/1216"
+            }
+          ]
+        },
+        {
+          "name": "Magallanes",
+          "links": [
+            {
+              "name": "Draga Aurífera",
+              "url": "https://app.rdx.social/station/1349"
+            },
+            {
+              "name": "Estancia San Gregorio",
+              "url": "https://app.rdx.social/station/1168"
+            },
+            {
+              "name": "Ferry a Puerto Williams",
+              "url": "https://app.rdx.social/station/1348"
+            },
+            {
+              "name": "Cineteca",
+              "url": "https://app.rdx.social/station/1382"
+            },
+            {
+              "name": "Cerro Ona",
+              "url": "https://app.rdx.social/station/1351"
+            },
+            {
+              "name": "Lago los guanacos",
+              "url": "https://app.rdx.social/station/1347"
+            }
+          ]
+        },
+        {
+          "name": "Santiago",
+          "links": [
+            {
+              "name": "Río Molina",
+              "url": "https://app.rdx.social/station/6"
+            },
+            {
+              "name": "Glaciar La Paloma",
+              "url": "https://app.rdx.social/station/15"
+            },
+            {
+              "name": "Alrededores del Plomo",
+              "url": "https://app.rdx.social/station/9"
+            },
+            {
+              "name": "Barrio Lastarrias",
+              "url": "https://app.rdx.social/station/1190"
+            },
+            {
+              "name": "Cerro San Cristobal",
+              "url": "https://app.rdx.social/station/1192"
+            }
+          ]
+        },
+        {
+          "name": "Norte",
+          "links": [
+            {
+              "name": "San Pedro de Atacama",
+              "url": "https://app.rdx.social/station/1149"
+            },
+            {
+              "name": "Mejillones",
+              "url": "https://app.rdx.social/station/1195"
+            },
+            {
+              "name": "Muelle Melbourne Park",
+              "url": "https://app.rdx.social/station/1191"
+            },
+            {
+              "name": "Bahía Inglesa",
+              "url": "https://app.rdx.social/station/1172"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Contenidos",
+      "regions": [
+        {
+          "name": "Araucanía",
+          "links": [
+            {
+              "name": "Río Totén: seguir el agua",
+              "url": "https://app.rdx.social/station/1215?content=6833"
+            },
+            {
+              "name": "Rutas Chile: Bosques bajo el agua",
+              "url": "https://app.rdx.social/station/1217?content=6823"
+            },
+            {
+              "name": "Curarrehue: Richard Monsalve",
+              "url": "https://app.rdx.social/station/1245?content=7457"
+            },
+            {
+              "name": "Curarrehue: POV cámara",
+              "url": "https://app.rdx.social/station/1242?content=7484"
+            }
+          ]
+        },
+        {
+          "name": "Magallanes",
+          "links": [
+            {
+              "name": "POV: barco Amadeo",
+              "url": "https://app.rdx.social/station/1168?content=7931"
+            },
+            {
+              "name": "Un viaje por los canales australes",
+              "url": "https://app.rdx.social/station/1348?content=7969"
+            },
+            {
+              "name": "De inutíl nada",
+              "url": "https://app.rdx.social/station/1333?content=7920"
+            },
+            {
+              "name": "Mirando al continente desde el borde del mapamundi",
+              "url": "https://app.rdx.social/station/1347?content=7766"
+            }
+          ]
+        },
+        {
+          "name": "Santiago",
+          "links": [
+            {
+              "name": "Alfonso Campos",
+              "url": "https://app.rdx.social/station/1390?content=1294"
+            },
+            {
+              "name": "Las callecitas de Lastarria",
+              "url": "https://app.rdx.social/station/1190/?content=7719"
+            },
+            {
+              "name": "6.060 metros de ganancia vertical en plena ciudad",
+              "url": "https://app.rdx.social/station/1192?content=7812"
+            }
+          ]
+        },
+        {
+          "name": "Norte",
+          "links": [
+            {
+              "name": "Tarapaca: Roja color Sangre",
+              "url": "https://app.rdx.social/station/1256?content=7266"
+            },
+            {
+              "name": "Atacama: vida costera",
+              "url": "https://app.rdx.social/station/1172?content=6884"
+            },
+            {
+              "name": "Arica: los humedales del Chungará",
+              "url": "https://app.rdx.social/station/1212?content=6842"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
