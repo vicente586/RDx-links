@@ -1,0 +1,435 @@
+<html lang="es"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RDx · Directorio de Demos</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff;
+    --bg-secondary: #f5f5f3;
+    --bg-card: #ffffff;
+    --text-primary: #1a1a1a;
+    --text-secondary: #6b6b68;
+    --text-tertiary: #9b9b97;
+    --border: rgba(0,0,0,0.12);
+    --border-hover: rgba(0,0,0,0.25);
+    --green: #1D9E75;
+    --radius: 8px;
+    --radius-lg: 12px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1a18;
+      --bg-secondary: #242422;
+      --bg-card: #242422;
+      --text-primary: #f0efe8;
+      --text-secondary: #9b9b97;
+      --text-tertiary: #6b6b68;
+      --border: rgba(255,255,255,0.1);
+      --border-hover: rgba(255,255,255,0.22);
+    }
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    min-height: 100vh;
+    padding: 2.5rem 1.5rem;
+  }
+
+  .container { max-width: 680px; margin: 0 auto; }
+
+  .hub-header { margin-bottom: 2.5rem; }
+  .hub-header h1 { font-size: 22px; font-weight: 500; color: var(--text-primary); margin-bottom: 4px; }
+  .hub-header p { font-size: 14px; color: var(--text-secondary); }
+
+  .product-block { margin-bottom: 2rem; }
+  .product-label { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .product-label svg { width: 18px; height: 18px; stroke: var(--text-secondary); fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+  .product-label span { font-size: 16px; font-weight: 500; color: var(--text-primary); }
+
+  .region-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+  .region-card {
+    background: var(--bg-card);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    display: block;
+    min-height: 64px;
+  }
+
+  .region-name { font-size: 13px; font-weight: 500; color: var(--text-primary); margin-bottom: 6px; }
+
+  .link-list { list-style: none; margin-bottom: 6px; }
+  .link-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 3px;
+  }
+  .link-item a {
+    font-size: 12px;
+    color: var(--green);
+    text-decoration: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+    min-width: 0;
+  }
+  .link-item a:hover { text-decoration: underline; }
+  .link-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+
+  .btn-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: var(--text-tertiary);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    font-family: inherit;
+    transition: color 0.12s;
+  }
+  .btn-add:hover { color: var(--text-secondary); }
+  .btn-add svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
+
+  .empty-hint { font-size: 11px; color: var(--text-tertiary); }
+
+  .divider { height: 0.5px; background: var(--border); margin: 1.5rem 0; }
+  .footer { font-size: 12px; color: var(--text-tertiary); text-align: right; margin-top: 2rem; display: flex; align-items: center; justify-content: space-between; }
+  .btn-export {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: none;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 6px 12px;
+    cursor: pointer;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: border-color 0.12s, color 0.12s;
+  }
+  .btn-export:hover { border-color: var(--border-hover); color: var(--text-primary); }
+  .btn-export svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .modal-overlay.visible { display: flex; }
+
+  .modal {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    width: 100%;
+    max-width: 380px;
+  }
+
+  .modal h2 { font-size: 16px; font-weight: 500; color: var(--text-primary); margin-bottom: 2px; }
+  .modal-sub { font-size: 13px; color: var(--text-secondary); margin-bottom: 1.25rem; }
+
+  .field-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 5px; }
+
+  .modal input {
+    width: 100%;
+    font-size: 14px;
+    padding: 9px 12px;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    outline: none;
+    margin-bottom: 12px;
+    font-family: inherit;
+  }
+  .modal input:focus { border-color: var(--border-hover); }
+
+  .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 4px; }
+
+  .btn {
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: var(--radius);
+    border: 0.5px solid var(--border);
+    background: transparent;
+    color: var(--text-primary);
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.12s;
+  }
+  .btn:hover { background: var(--bg-secondary); }
+  .btn.primary { background: var(--text-primary); color: var(--bg); border-color: transparent; }
+  .btn.primary:hover { opacity: 0.85; }
+
+  /* Link manager inside modal */
+  .link-manager { margin-bottom: 1.25rem; }
+  .managed-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 6px;
+    background: var(--bg-secondary);
+  }
+  .managed-link-info { flex: 1; min-width: 0; }
+  .managed-link-name { font-size: 13px; font-weight: 500; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .managed-link-url { font-size: 11px; color: var(--text-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .btn-remove-link {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-tertiary);
+    padding: 2px;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    transition: color 0.12s;
+  }
+  .btn-remove-link:hover { color: #c0392b; }
+  .btn-remove-link svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
+
+  .add-link-form { border-top: 0.5px solid var(--border); padding-top: 1rem; margin-top: 0.5rem; }
+  .add-link-form .field-label { margin-top: 0; }
+</style>
+<script>window.__rdxData = {"Rutas|Araucanía":[{"name":"Araucanía Infinita: Melipeuco - Conguillío","url":"https://app.rdx.social/collection/87"},{"name":"Rutas Chile: Bosques, Volcanes y Termas Andinas","url":"https://app.rdx.social/collection/7"}],"Rutas|Magallanes":[{"name":"Rutas Chile: Dientes de Navarino","url":"https://app.rdx.social/collection/73"},{"name":"Rutas Chile: Un Ferry a Puerto Williams","url":"https://app.rdx.social/collection/99"},{"name":"Rutas Chile: Ruta del Fuego","url":"https://app.rdx.social/collection/24"}],"Rutas|Santiago":[{"name":"Rutas Chile: Ruta Patrimonil del Centro de Santiago","url":"https://app.rdx.social/collection/20"},{"name":"RDM: Pesca en la Ciudad","url":"https://app.rdx.social/collection/93"},{"name":"Ruta del Vino: Valle de Colchagua","url":"https://app.rdx.social/collection/88"}],"Vitrinas|Araucanía":[{"name":"Open Sky Hotel Sky","url":"https://app.rdx.social/station/254?content=1316"},{"name":"​​Buscar: La casa del Árbol Kurarrewe","url":"https://app.rdx.social/project/27"},{"name":"​​Buscar: Lunatica - Cervecería","url":"https://app.rdx.social/project/27"},{"name":"RukaKütral","url":"https://app.rdx.social/station/1233?content=7548"}],"Estaciones|Araucanía":[{"name":"Curarrehue: Volcán Lanín","url":"https://app.rdx.social/station/262"},{"name":"Camino al Quetrupilán","url":"https://app.rdx.social/station/254"},{"name":"Araucanía Infinita: La magia del Parque conguillío","url":"https://app.rdx.social/station/20"},{"name":"Melipeuco: Sendero y Cascada","url":"https://app.rdx.social/station/1216"}],"Contenidos|Araucanía":[{"name":"Río Totén: seguir el agua","url":"https://app.rdx.social/station/1215?content=6833"},{"name":"Rutas Chile: Bosques bajo el agua","url":"https://app.rdx.social/station/1217?content=6823"},{"name":"Curarrehue: Richard Monsalve","url":"https://app.rdx.social/station/1245?content=7457"},{"name":"Curarrehue: POV cámara","url":"https://app.rdx.social/station/1242?content=7484"}],"Estaciones|Norte":[{"name":"San Pedro de Atacama","url":"https://app.rdx.social/station/1149"},{"name":"Mejillones","url":"https://app.rdx.social/station/1195"},{"name":"Muelle Melbourne Park","url":"https://app.rdx.social/station/1191"},{"name":"Bahía Inglesa","url":"https://app.rdx.social/station/1172"}],"Rutas|Norte":[{"name":"Un escape de la ciudad","url":"https://app.rdx.social/collection/17"},{"name":"Playas y portadas de Antofagasta","url":"https://app.rdx.social/collection/38"}],"Contenidos|Norte":[{"name":"Tarapaca: Roja color Sangre","url":"https://app.rdx.social/station/1256?content=7266"},{"name":"Atacama: vida costera","url":"https://app.rdx.social/station/1172?content=6884"},{"name":"Arica: los humedales del Chungará","url":"https://app.rdx.social/station/1212?content=6842"}],"Estaciones|Magallanes":[{"name":"Draga Aurífera","url":"https://app.rdx.social/station/1349"},{"name":"Estancia San Gregorio","url":"https://app.rdx.social/station/1168"},{"name":"Ferry a Puerto Williams","url":"https://app.rdx.social/station/1348"},{"name":"Cineteca","url":"https://app.rdx.social/station/1382"},{"name":"Cerro Ona","url":"https://app.rdx.social/station/1351"},{"name":"Lago los guanacos","url":"https://app.rdx.social/station/1347"}],"Contenidos|Magallanes":[{"name":"POV: barco Amadeo","url":"https://app.rdx.social/station/1168?content=7931"},{"name":"Un viaje por los canales australes","url":"https://app.rdx.social/station/1348?content=7969"},{"name":"De inutíl nada","url":"https://app.rdx.social/station/1333?content=7920"},{"name":"Mirando al continente desde el borde del mapamundi","url":"https://app.rdx.social/station/1347?content=7766"}],"Estaciones|Santiago":[{"name":"Río Molina","url":"https://app.rdx.social/station/6"},{"name":"Glaciar La Paloma","url":"https://app.rdx.social/station/15"},{"name":"Alrededores del Plomo","url":"https://app.rdx.social/station/9"},{"name":"Barrio Lastarrias","url":"https://app.rdx.social/station/1190"},{"name":"Cerro San Cristobal","url":"https://app.rdx.social/station/1192"}],"Contenidos|Santiago":[{"name":"Alfonso Campos","url":"https://app.rdx.social/station/1390?content=1294"},{"name":"Las callecitas de Lastarria","url":"https://app.rdx.social/station/1190/?content=7719"},{"name":"6.060 metros de ganancia vertical en plena ciudad","url":"https://app.rdx.social/station/1192?content=7812"}]};</script></head>
+<body>
+<div class="container">
+
+  <div class="hub-header">
+    <h1>RDx · directorio de demos</h1>
+    <p>Links organizados por producto y región — para uso interno con clientes</p>
+  </div>
+
+  <!-- Rutas -->
+  <div class="product-block">
+    <div class="product-label">
+      <svg viewBox="0 0 24 24"><path d="M3 17l4-8 4 4 4-6 4 10"></path></svg>
+      <span>Rutas</span>
+    </div>
+    <div class="region-grid">
+      <div class="region-card" data-product="Rutas" data-region="Araucanía"><p class="region-name">Araucanía</p><ul class="link-list"><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/collection/87" target="_blank" title="https://app.rdx.social/collection/87">Araucanía Infinita: Melipeuco - Conguillío</a></li><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/collection/7" target="_blank" title="https://app.rdx.social/collection/7">Rutas Chile: Bosques, Volcanes y Termas Andinas</a></li></ul><button class="btn-add" onclick="openModal(this.closest('.region-card'))"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>agregar link</button></div>
+      <div class="region-card" data-product="Rutas" data-region="Magallanes"><p class="region-name">Magallanes</p><ul class="link-list"><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/collection/73" target="_blank" title="https://app.rdx.social/collection/73">Rutas Chile: Dientes de Navarino</a></li><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/collection/99" target="_blank" title="https://app.rdx.social/collection/99">Rutas Chile: Un Ferry a Puerto Williams</a></li><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/collection/24" target="_blank" title="https://app.rdx.social/collection/24">Rutas Chile: Ruta del Fuego</a></li></ul><button class="btn-add" onclick="openModal(this.closest('.region-card'))"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>agregar link</button></div>
+      <div class="region-card" data-product="Rutas" data-region="Santiago"><p class="region-name">Santiago</p><ul class="link-list"><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/collection/20" target="_blank" title="https://app.rdx.social/collection/20">Rutas Chile: Ruta Patrimonil del Centro de Santiago</a></li><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/collection/93" target="_blank" title="https://app.rdx.social/collection/93">RDM: Pesca en la Ciudad</a></li><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/collection/88" target="_blank" title="https://app.rdx.social/collection/88">Ruta del Vino: Valle de Colchagua</a></li></ul><button class="btn-add" onclick="openModal(this.closest('.region-card'))"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>agregar link</button></div>
+      <div class="region-card" data-product="Rutas" data-region="Norte"><p class="region-name">Norte</p><ul class="link-list"><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/collection/17" target="_blank" title="https://app.rdx.social/collection/17">Un escape de la ciudad</a></li><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/collection/38" target="_blank" title="https://app.rdx.social/collection/38">Playas y portadas de Antofagasta</a></li></ul><button class="btn-add" onclick="openModal(this.closest('.region-card'))"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>agregar link</button></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Vitrinas -->
+  <div class="product-block">
+    <div class="product-label">
+      <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path><line x1="12" y1="12" x2="12" y2="16"></line><line x1="10" y1="14" x2="14" y2="14"></line></svg>
+      <span>Vitrinas</span>
+    </div>
+    <div class="region-grid">
+      <div class="region-card" data-product="Vitrinas" data-region="Araucanía"><p class="region-name">Araucanía</p><ul class="link-list"><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/station/254?content=1316" target="_blank" title="https://app.rdx.social/station/254?content=1316">Open Sky Hotel Sky</a></li><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/project/27" target="_blank" title="https://app.rdx.social/project/27">​​Buscar: La casa del Árbol Kurarrewe</a></li><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/project/27" target="_blank" title="https://app.rdx.social/project/27">​​Buscar: Lunatica - Cervecería</a></li><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/station/1233?content=7548" target="_blank" title="https://app.rdx.social/station/1233?content=7548">RukaKütral</a></li></ul><button class="btn-add" onclick="openModal(this.closest('.region-card'))"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>agregar link</button></div>
+      <div class="region-card" data-product="Vitrinas" data-region="Magallanes"><p class="region-name">Magallanes</p><ul class="link-list"></ul><button class="btn-add" onclick="openModal(this.closest('.region-card'))"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>agregar link</button></div>
+      <div class="region-card" data-product="Vitrinas" data-region="Santiago"><p class="region-name">Santiago</p><ul class="link-list"></ul><button class="btn-add" onclick="openModal(this.closest('.region-card'))"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>agregar link</button></div>
+      <div class="region-card" data-product="Vitrinas" data-region="Norte"><p class="region-name">Norte</p><ul class="link-list"></ul><button class="btn-add" onclick="openModal(this.closest('.region-card'))"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>agregar link</button></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Estaciones -->
+  <div class="product-block">
+    <div class="product-label">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path></svg>
+      <span>Estaciones</span>
+    </div>
+    <div class="region-grid">
+      <div class="region-card" data-product="Estaciones" data-region="Araucanía"><p class="region-name">Araucanía</p><ul class="link-list"><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/station/262" target="_blank" title="https://app.rdx.social/station/262">Curarrehue: Volcán Lanín</a></li><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/station/254" target="_blank" title="https://app.rdx.social/station/254">Camino al Quetrupilán</a></li><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/station/20" target="_blank" title="https://app.rdx.social/station/20">Araucanía Infinita: La magia del Parque conguillío</a></li><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/station/1216" target="_blank" title="https://app.rdx.social/station/1216">Melipeuco: Sendero y Cascada</a></li></ul><button class="btn-add" onclick="openModal(this.closest('.region-card'))"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>agregar link</button></div>
+      <div class="region-card" data-product="Estaciones" data-region="Magallanes"><p class="region-name">Magallanes</p><ul class="link-list"><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/station/1349" target="_blank" title="https://app.rdx.social/station/1349">Draga Aurífera</a></li><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/station/1168" target="_blank" title="https://app.rdx.social/station/1168">Estancia San Gregorio</a></li><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/station/1348" target="_blank" title="https://app.rdx.social/station/1348">Ferry a Puerto Williams</a></li><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/station/1382" target="_blank" title="https://app.rdx.social/station/1382">Cineteca</a></li><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/station/1351" target="_blank" title="https://app.rdx.social/station/1351">Cerro Ona</a></li><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/station/1347" target="_blank" title="https://app.rdx.social/station/1347">Lago los guanacos</a></li></ul><button class="btn-add" onclick="openModal(this.closest('.region-card'))"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>agregar link</button></div>
+      <div class="region-card" data-product="Estaciones" data-region="Santiago"><p class="region-name">Santiago</p><ul class="link-list"><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/station/6" target="_blank" title="https://app.rdx.social/station/6">Río Molina</a></li><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/station/15" target="_blank" title="https://app.rdx.social/station/15">Glaciar La Paloma</a></li><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/station/9" target="_blank" title="https://app.rdx.social/station/9">Alrededores del Plomo</a></li><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/station/1190" target="_blank" title="https://app.rdx.social/station/1190">Barrio Lastarrias</a></li><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/station/1192" target="_blank" title="https://app.rdx.social/station/1192">Cerro San Cristobal</a></li></ul><button class="btn-add" onclick="openModal(this.closest('.region-card'))"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>agregar link</button></div>
+      <div class="region-card" data-product="Estaciones" data-region="Norte"><p class="region-name">Norte</p><ul class="link-list"><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/station/1149" target="_blank" title="https://app.rdx.social/station/1149">San Pedro de Atacama</a></li><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/station/1195" target="_blank" title="https://app.rdx.social/station/1195">Mejillones</a></li><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/station/1191" target="_blank" title="https://app.rdx.social/station/1191">Muelle Melbourne Park</a></li><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/station/1172" target="_blank" title="https://app.rdx.social/station/1172">Bahía Inglesa</a></li></ul><button class="btn-add" onclick="openModal(this.closest('.region-card'))"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>agregar link</button></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Contenidos -->
+  <div class="product-block">
+    <div class="product-label">
+      <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+      <span>Contenidos</span>
+    </div>
+    <div class="region-grid">
+      <div class="region-card" data-product="Contenidos" data-region="Araucanía"><p class="region-name">Araucanía</p><ul class="link-list"><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/station/1215?content=6833" target="_blank" title="https://app.rdx.social/station/1215?content=6833">Río Totén: seguir el agua</a></li><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/station/1217?content=6823" target="_blank" title="https://app.rdx.social/station/1217?content=6823">Rutas Chile: Bosques bajo el agua</a></li><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/station/1245?content=7457" target="_blank" title="https://app.rdx.social/station/1245?content=7457">Curarrehue: Richard Monsalve</a></li><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/station/1242?content=7484" target="_blank" title="https://app.rdx.social/station/1242?content=7484">Curarrehue: POV cámara</a></li></ul><button class="btn-add" onclick="openModal(this.closest('.region-card'))"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>agregar link</button></div>
+      <div class="region-card" data-product="Contenidos" data-region="Magallanes"><p class="region-name">Magallanes</p><ul class="link-list"><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/station/1168?content=7931" target="_blank" title="https://app.rdx.social/station/1168?content=7931">POV: barco Amadeo</a></li><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/station/1348?content=7969" target="_blank" title="https://app.rdx.social/station/1348?content=7969">Un viaje por los canales australes</a></li><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/station/1333?content=7920" target="_blank" title="https://app.rdx.social/station/1333?content=7920">De inutíl nada</a></li><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/station/1347?content=7766" target="_blank" title="https://app.rdx.social/station/1347?content=7766">Mirando al continente desde el borde del mapamundi</a></li></ul><button class="btn-add" onclick="openModal(this.closest('.region-card'))"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>agregar link</button></div>
+      <div class="region-card" data-product="Contenidos" data-region="Santiago"><p class="region-name">Santiago</p><ul class="link-list"><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/station/1390?content=1294" target="_blank" title="https://app.rdx.social/station/1390?content=1294">Alfonso Campos</a></li><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/station/1190/?content=7719" target="_blank" title="https://app.rdx.social/station/1190/?content=7719">Las callecitas de Lastarria</a></li><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/station/1192?content=7812" target="_blank" title="https://app.rdx.social/station/1192?content=7812">6.060 metros de ganancia vertical en plena ciudad</a></li></ul><button class="btn-add" onclick="openModal(this.closest('.region-card'))"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>agregar link</button></div>
+      <div class="region-card" data-product="Contenidos" data-region="Norte"><p class="region-name">Norte</p><ul class="link-list"><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/station/1256?content=7266" target="_blank" title="https://app.rdx.social/station/1256?content=7266">Tarapaca: Roja color Sangre</a></li><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/station/1172?content=6884" target="_blank" title="https://app.rdx.social/station/1172?content=6884">Atacama: vida costera</a></li><li class="link-item"><span class="link-dot"></span><a href="https://app.rdx.social/station/1212?content=6842" target="_blank" title="https://app.rdx.social/station/1212?content=6842">Arica: los humedales del Chungará</a></li></ul><button class="btn-add" onclick="openModal(this.closest('.region-card'))"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>agregar link</button></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <button class="btn-export" onclick="exportHTML()">
+      <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+      Descargar con links
+    </button>
+    <span>última actualización: <span id="fecha">12 de junio de 2026</span></span>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal" onclick="closeOnOverlay(event)">
+  <div class="modal">
+    <h2 id="modal-title">Agregar link</h2>
+    <p class="modal-sub" id="modal-sub"></p>
+
+    <div class="link-manager" id="link-manager"></div>
+
+    <div class="add-link-form">
+      <p class="field-label">Nombre del link</p>
+      <input type="text" id="input-name" placeholder="ej: Ruta Conguillio demo" autocomplete="off">
+      <p class="field-label">URL</p>
+      <input type="url" id="input-url" placeholder="https://" autocomplete="off">
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal()">Cerrar</button>
+      <button class="btn primary" onclick="addLink()">Agregar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  var activeCard = null;
+  var store = {};
+
+  function key(card) { return card.dataset.product + '|' + card.dataset.region; }
+
+  function load() {
+    if (window.__rdxData) {
+      store = window.__rdxData;
+    } else {
+      var saved = localStorage.getItem('rdx-links-v2');
+      if (saved) store = JSON.parse(saved);
+    }
+    document.querySelectorAll('.region-card').forEach(function(card) {
+      var links = store[key(card)];
+      if (links && links.length) links.forEach(function(l) { renderLink(card, l); });
+    });
+  }
+
+  function save() {
+    localStorage.setItem('rdx-links-v2', JSON.stringify(store));
+    document.getElementById('fecha').textContent = new Date().toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  function renderLink(card, linkObj) {
+    var list = card.querySelector('.link-list');
+    var li = document.createElement('li');
+    li.className = 'link-item';
+    li.innerHTML = '<span class="link-dot"></span><a href="' + linkObj.url + '" target="_blank" title="' + linkObj.url + '">' + linkObj.name + '</a>';
+    list.appendChild(li);
+  }
+
+  function openModal(card) {
+    activeCard = card;
+    document.getElementById('modal-title').textContent = card.dataset.product + ' · ' + card.dataset.region;
+    document.getElementById('modal-sub').textContent = 'Gestiona los links de esta categoría';
+    document.getElementById('input-name').value = '';
+    document.getElementById('input-url').value = '';
+    renderManager();
+    document.getElementById('modal').classList.add('visible');
+    setTimeout(function(){ document.getElementById('input-name').focus(); }, 50);
+  }
+
+  function renderManager() {
+    var mgr = document.getElementById('link-manager');
+    mgr.innerHTML = '';
+    var links = store[key(activeCard)] || [];
+    if (!links.length) return;
+    links.forEach(function(l, i) {
+      var div = document.createElement('div');
+      div.className = 'managed-link';
+      div.innerHTML = '<div class="managed-link-info"><div class="managed-link-name">' + l.name + '</div><div class="managed-link-url">' + l.url + '</div></div><button class="btn-remove-link" onclick="removeLink(' + i + ')" title="Eliminar"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>';
+      mgr.appendChild(div);
+    });
+  }
+
+  function addLink() {
+    var name = document.getElementById('input-name').value.trim();
+    var url = document.getElementById('input-url').value.trim();
+    if (!name || !url || url === 'https://') return;
+    if (!url.startsWith('http')) url = 'https://' + url;
+    var k = key(activeCard);
+    if (!store[k]) store[k] = [];
+    store[k].push({ name: name, url: url });
+    renderLink(activeCard, { name: name, url: url });
+    save();
+    document.getElementById('input-name').value = '';
+    document.getElementById('input-url').value = '';
+    renderManager();
+    document.getElementById('input-name').focus();
+  }
+
+  function removeLink(i) {
+    var k = key(activeCard);
+    store[k].splice(i, 1);
+    save();
+    var list = activeCard.querySelector('.link-list');
+    list.innerHTML = '';
+    (store[k] || []).forEach(function(l) { renderLink(activeCard, l); });
+    renderManager();
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('visible');
+    activeCard = null;
+  }
+
+  function closeOnOverlay(e) {
+    if (e.target === document.getElementById('modal')) closeModal();
+  }
+
+  document.getElementById('input-url').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') addLink();
+    if (e.key === 'Escape') closeModal();
+  });
+
+  document.getElementById('fecha').textContent = new Date().toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' });
+
+  load();
+
+  function exportHTML() {
+    var html = document.documentElement.outerHTML;
+    // Inject store as a global variable — load() will use this instead of localStorage
+    var preload = '<script>window.__rdxData = ' + JSON.stringify(store) + ';<\/script>';
+    html = html.replace('</head>', preload + '</head>');
+    var blob = new Blob([html], { type: 'text/html' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'rdx-links.html';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+</script>
+
+
+</body></html>
