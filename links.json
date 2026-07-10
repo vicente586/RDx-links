@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-06-12",
+  "updatedAt": "2026-07-10",
   "products": [
     {
       "name": "Rutas",
@@ -48,6 +48,10 @@
             {
               "name": "Ruta del Vino: Valle de Colchagua",
               "url": "https://app.rdx.social/collection/88"
+            },
+            {
+              "name": "Parque Siete Tazas",
+              "url": "https://app.rdx.social/project/133"
             }
           ]
         },
